@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: parkinsoncare-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python dataset/download_dataset.py && python model/train_model.py
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production

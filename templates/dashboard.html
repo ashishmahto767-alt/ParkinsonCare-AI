@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Overview | ParkinsonCare AI{% endblock %}
+{% block content %}
+<section class="page-shell">
+    <div class="demo-banner">
+        <strong>Prototype notice</strong>
+        <span>Use fictional data only. SQLite data on Render can be erased during redeploys or instance replacement.</span>
+    </div>
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">YOUR PRIVATE DEMO SPACE</p>
+            <h1>Hello, {{ current_user["name"]|title }}</h1>
+            <p class="muted">A personal log of observations for reflection, not a medical assessment.</p>
+        </div>
+        <a class="button" href="{{ url_for('symptoms') }}">Add today's check-in <span aria-hidden="true">+</span></a>
+    </div>
+
+    <div class="stat-grid">
+        <article class="stat-card"><span>Symptom check-ins</span><strong>{{ symptom_count }}</strong><small>Entries saved to this demo account</small></article>
+        <article class="stat-card"><span>Latest research demo</span><strong>{% if latest_screening %}Class {{ latest_screening["model_class"] }}{% else %}None{% endif %}</strong><small>Not a diagnosis or risk estimate</small></article>
+        <article class="stat-card"><span>Today</span><strong>{{ today }}</strong><small>Check in whenever it is useful</small></article>
+    </div>
+
+    <div class="content-grid">
+        <section class="panel trend-panel">
+            <div class="panel-heading">
+                <div><p class="eyebrow">PERSONAL HISTORY</p><h2>Recent symptom observations</h2></div>
+                <a class="text-link" href="{{ url_for('symptoms') }}">View history <span aria-hidden="true">→</span></a>
+            </div>
+            {% if trend %}
+            <div class="trend-chart-wrap">
+                <canvas id="symptom-trend-chart" role="img" aria-label="Line chart of tremor, speech, and movement self-ratings over the last 14 check-ins, from 0 to 5"></canvas>
+            </div>
+            <p class="muted small">Your self-reported ratings over the latest 14 check-ins. Higher numbers only mean a higher self-rating, not a medical assessment.</p>
+            <p id="symptom-chart-fallback" class="muted small" role="status" hidden>The chart library could not be loaded. Refresh the page to try again.</p>
+            <script id="symptom-trend-data" type="application/json">{{ trend|tojson }}</script>
+            {% else %}
+            <div class="empty-state"><p>No symptom check-ins yet.</p><a class="button button-small" href="{{ url_for('symptoms') }}">Record an observation</a></div>
+            {% endif %}
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Continue your routine</h2></div></div>
+            <div class="action-list">
+                <a href="{{ url_for('symptoms') }}"><span class="action-icon">01</span><span><strong>Log a check-in</strong><small>Record observations from today</small></span><span aria-hidden="true">→</span></a>
+                <a href="{{ url_for('screening') }}"><span class="action-icon">02</span><span><strong>Open screening demo</strong><small>Research model, if configured</small></span><span aria-hidden="true">→</span></a>
+                <a href="{{ url_for('report') }}"><span class="action-icon">03</span><span><strong>Prepare a report</strong><small>Print a summary for your own review</small></span><span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </div>
+
+    <section class="panel reminder-panel">
+        <div><p class="eyebrow">OPTIONAL LOCAL REMINDER</p><h2>Set a check-in prompt</h2><p class="muted small">This reminder runs only in this browser while the page is open. It is not a medicine or treatment reminder.</p></div>
+        <div class="reminder-controls">
+            <label for="reminder-time">Daily time</label>
+            <input id="reminder-time" type="time">
+            <button id="save-reminder" class="button button-small" type="button">Save reminder</button>
+            <span id="reminder-status" class="small" role="status"></span>
+        </div>
+    </section>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if trend %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js" defer></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endif %}
+<script src="{{ url_for('static', filename='js/reminders.js') }}" defer></script>
+{% endblock %}

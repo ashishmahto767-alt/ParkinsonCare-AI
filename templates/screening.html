@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Research screening demo | ParkinsonCare AI{% endblock %}
+{% block content %}
+<section class="page-shell">
+    <div class="page-heading"><div><p class="eyebrow">RESEARCH MODEL DEMONSTRATION</p><h1>Educational screening</h1><p class="muted">This is an experimental reproduction using the UCI voice dataset, not a clinical screening test.</p></div></div>
+    <div class="notice-card warning-card"><strong>Important</strong><p>The model cannot diagnose, rule out disease, or estimate your medical risk. Do not use its output to make health decisions. Only a qualified clinician can assess Parkinson's disease.</p></div>
+    {% if model_ready %}
+    <div class="screening-options">
+        <section class="panel screening-panel">
+            <h2>Enter research voice-feature values</h2>
+            <p class="muted small">These numeric features normally require a research signal-processing workflow. Do not enter personal voice recordings or use guessed values. The demo stores only the model class and model probability, not these inputs.</p>
+            <p class="muted small">One-click examples use actual UCI research-dataset rows for interface testing only; they say nothing about your health.</p>
+            <script id="screening-sample-data" type="application/json">{{ sample_feature_values|tojson }}</script>
+            <form method="post" class="feature-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="screening_mode" value="manual">
+                <div class="sample-fill-actions">
+                    <button class="button button-small button-secondary" type="button" data-sample-fill="healthy">Fill Sample Healthy</button>
+                    <button class="button button-small button-secondary" type="button" data-sample-fill="parkinsons">Fill Sample Parkinson's</button>
+                </div>
+                <p id="sample-fill-status" class="sample-fill-status small" role="status" aria-live="polite"></p>
+                {% for feature in features %}
+                <label for="f{{ loop.index }}">{{ feature }}</label>
+                <input id="f{{ loop.index }}" name="{{ feature }}" type="number" step="any" required inputmode="decimal">
+                {% endfor %}
+                <button class="button form-submit" type="submit">Run educational demonstration</button>
+            </form>
+        </section>
+        <section class="panel screening-panel csv-screening-panel">
+            <h2>Upload feature data</h2>
+            <p class="muted small">Upload a CSV with one or more rows. Each row must contain all required feature columns. Only the filename and model outputs are saved; uploaded feature values are not stored.</p>
+            <a class="button button-secondary" href="{{ url_for('screening_template') }}">Download sample CSV template</a>
+            <form method="post" enctype="multipart/form-data" class="csv-upload-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="screening_mode" value="csv">
+                <label for="screening-csv">CSV file</label>
+                <input id="screening-csv" name="csv_file" type="file" accept=".csv,text/csv" required>
+                <button class="button form-submit" type="submit">Upload CSV and screen</button>
+            </form>
+        </section>
+    </div>
+    {% else %}
+    <section class="panel setup-panel">
+        <h2>Model is not configured yet</h2>
+        <p>The app does not generate a mock result. To enable the educational model, download the UCI dataset and train the model locally:</p>
+        <pre><code>python dataset\download_dataset.py
+python model\train_model.py</code></pre>
+        <p class="muted small">Training uses participant-grouped evaluation. The dataset and its reported metrics are not clinical evidence or validation.</p>
+    </section>
+    {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+{% if model_ready %}
+<script src="{{ url_for('static', filename='js/screening.js') }}" defer></script>
+{% endif %}
+{% endblock %}

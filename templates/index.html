@@ -1,0 +1,245 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ParkinsonCare AI is an educational concept for symptom tracking and experimental Parkinson's screening. It is not a medical diagnostic tool.">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>ParkinsonCare AI | Screening &amp; Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/appearance.js') }}" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="ParkinsonCare AI home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M16 27s-10-6.1-10-13.2A5.8 5.8 0 0 1 16 10a5.8 5.8 0 0 1 10 3.8C26 20.9 16 27 16 27Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M10 16h4l2-4 3.2 8 1.8-4H24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>ParkinsonCare <span class="brand-ai">AI</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#features">Platform</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#about">About</a>
+                <a href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">{{ "Dashboard" if session.get('user_id') else "Sign in" }}</a>
+            </div>
+
+            <details class="appearance-settings">
+                <summary>Appearance</summary>
+                <div class="appearance-menu">
+                    <label for="theme-choice">Color theme</label>
+                    <select id="theme-choice" name="theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="high-contrast">High contrast</option>
+                    </select>
+                    <label for="font-choice">Font</label>
+                    <select id="font-choice" name="font">
+                        <option value="system">System sans-serif</option>
+                        <option value="serif">Serif</option>
+                        <option value="monospace">Monospace</option>
+                    </select>
+                    <p id="appearance-status" class="appearance-status" role="status" aria-live="polite"></p>
+                </div>
+            </details>
+
+            <a class="button button-small" href="{{ url_for('dashboard') if session.get('user_id') else url_for('register') }}">
+                {{ "Open your dashboard" if session.get('user_id') else "Create your account" }}
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero section-shell" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> A thoughtful approach to daily wellbeing</p>
+                <h1>Understand patterns.<br><span>Support better care.</span></h1>
+                <p class="hero-description">
+                    An educational screening and monitoring concept that brings symptom check-ins,
+                    local voice notes, and progress insights into one calm, clear experience.
+                </p>
+                <div class="hero-actions">
+                    <a class="button" href="#features">Discover the platform <span aria-hidden="true">&rarr;</span></a>
+                    <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">&darr;</span></a>
+                </div>
+                <p class="hero-note">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 3.5 5v4.2c0 4 2.8 6.8 6.5 8.3 3.7-1.5 6.5-4.3 6.5-8.3V5L10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m7.2 9.8 1.8 1.8 3.8-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Designed for education and reflection, not diagnosis.
+                </p>
+            </div>
+
+            <aside class="preview-card" aria-label="Illustrative monitoring dashboard preview">
+                <div class="preview-topline">
+                    <span class="preview-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 15v-3m4 3V8m4 7v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <span class="preview-label">EXAMPLE OVERVIEW</span>
+                    <span class="preview-menu" aria-hidden="true">&bull;&bull;&bull;</span>
+                </div>
+                <h2>Your wellbeing, at a glance</h2>
+                <p class="preview-subtitle">A sample of how personal check-ins could come together.</p>
+
+                <div class="preview-summary">
+                    <div class="summary-item">
+                        <span class="summary-icon summary-icon-mint" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-9.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.8C19 15.7 12 20 12 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span><strong>Symptom check-in</strong><small>Daily reflection</small></span>
+                        <span class="summary-arrow" aria-hidden="true">&rarr;</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-icon summary-icon-blue" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M6 11a6 6 0 0 0 12 0m-6 6v4m-3 0h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        </span>
+                        <span><strong>Voice notes</strong><small>Optional experiment</small></span>
+                        <span class="summary-arrow" aria-hidden="true">&rarr;</span>
+                    </div>
+                </div>
+
+                <div class="trend-card">
+                    <div class="trend-heading">
+                        <div><strong>Progress over time</strong><small>Example view</small></div>
+                        <span class="trend-period">WEEKLY</span>
+                    </div>
+                    <div class="chart-placeholder" aria-hidden="true">
+                        <span class="chart-line chart-line-one"></span>
+                        <span class="chart-line chart-line-two"></span>
+                        <span class="chart-line chart-line-three"></span>
+                        <svg viewBox="0 0 360 92" preserveAspectRatio="none">
+                            <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#57a88c" stop-opacity=".2"/><stop offset="1" stop-color="#57a88c" stop-opacity="0"/></linearGradient></defs>
+                            <path d="M0 67 C25 62 31 44 58 51 S91 67 116 48 S152 35 174 45 S209 60 233 37 S272 28 292 39 S329 51 360 19 V92 H0Z" fill="url(#chartFill)"/>
+                            <path d="M0 67 C25 62 31 44 58 51 S91 67 116 48 S152 35 174 45 S209 60 233 37 S272 28 292 39 S329 51 360 19" fill="none" stroke="#438f78" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                    </div>
+                    <p class="chart-caption">Illustrative only &mdash; not real patient data</p>
+                </div>
+                <div class="preview-footnote"><span></span> Your care team stays part of the conversation</div>
+            </aside>
+        </section>
+
+        <section class="features section-shell section-space" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">ONE CONNECTED EXPERIENCE</p>
+                <h2>More than a screening result</h2>
+                <p>Tools for noticing changes, building useful history, and having more informed conversations with a healthcare professional.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon icon-green" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-9.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.8C19 15.7 12 20 12 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12h2l1.2-2.2L13 15l1.2-3H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <h3>Educational screening</h3>
+                    <p>Explore research-inspired inputs as an educational exercise, with clear context about what a model can and cannot tell you.</p>
+                    <a href="#about" class="card-link">Understand the limitations <span aria-hidden="true">&rarr;</span></a>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon icon-blue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M6 11a6 6 0 0 0 12 0m-6 6v4m-3 0h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <h3>Experimental voice analysis</h3>
+                    <p>Convert a short recording to WAV in your browser, then request temporary acoustic analysis. The output is educational and not a clinical assessment.</p>
+                    <a href="#about" class="card-link">Read about voice analysis <span aria-hidden="true">&rarr;</span></a>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon icon-peach" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5.5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 3.5v4m8-4v4M4 10h16m-11 4h2m3 0h2m-7 3h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <h3>Daily symptom tracking</h3>
+                    <p>Keep a simple history of observations such as tremor, speech, and movement changes to discuss with your care team.</p>
+                    <a href="#how-it-works" class="card-link">See the approach <span aria-hidden="true">&rarr;</span></a>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon icon-lilac" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 15 3-4 3 2 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7" r="1.5" fill="currentColor"/></svg>
+                    </span>
+                    <h3>Progress insights</h3>
+                    <p>Review symptom trends over time and compare personal check-ins without treating a trend as a diagnosis.</p>
+                    <a href="#how-it-works" class="card-link">Explore progress tracking <span aria-hidden="true">&rarr;</span></a>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon icon-yellow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5V8h4m-9 4h6m-6 3.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <h3>Shareable reports</h3>
+                    <p>Bring a concise summary of self-reported history to an appointment and use it to support a conversation with a clinician.</p>
+                    <a href="#about" class="card-link">About responsible use <span aria-hidden="true">&rarr;</span></a>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon icon-rose" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <h3>Helpful reminders</h3>
+                    <p>Support a consistent check-in routine with prompts for daily reflections and upcoming appointments.</p>
+                    <a href="#how-it-works" class="card-link">Build a routine <span aria-hidden="true">&rarr;</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="how-section" id="how-it-works">
+            <div class="section-shell how-layout">
+                <div class="how-copy">
+                    <p class="eyebrow">A HUMAN-CENTERED WORKFLOW</p>
+                    <h2>Small check-ins.<br><span>Clearer conversations.</span></h2>
+                    <p>Personal observations can help you prepare for a conversation with a qualified healthcare professional. The platform is designed to support that process, not replace it.</p>
+                    <a class="text-link" href="#about">Learn about the project <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <ol class="steps-list">
+                    <li>
+                        <span class="step-number">01</span>
+                        <div><h3>Record an observation</h3><p>Log a daily symptom check-in or an optional voice sample.</p></div>
+                    </li>
+                    <li>
+                        <span class="step-number">02</span>
+                        <div><h3>Notice patterns over time</h3><p>Review your own history and see how observations change.</p></div>
+                    </li>
+                    <li>
+                        <span class="step-number">03</span>
+                        <div><h3>Discuss with a professional</h3><p>Use your notes to support a conversation with your clinician.</p></div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="safety-section section-shell" id="about">
+            <div class="safety-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5c0 4.6 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.9 7.5-9.5V6L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8v4m0 3h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div class="safety-copy">
+                <p class="eyebrow">IMPORTANT TO KNOW</p>
+                <h2>Screening is not diagnosis.</h2>
+                <p>ParkinsonCare AI is an educational project concept. It cannot confirm or rule out Parkinson's disease, provide a medical risk percentage, or replace advice from a qualified neurologist. Voice features and exploratory model output are not clinically validated. If you have health concerns, consult a healthcare professional.</p>
+            </div>
+            <a class="safety-link" href="#home">Back to top <span aria-hidden="true">&uarr;</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="brand footer-brand" href="#home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><path d="M16 27s-10-6.1-10-13.2A5.8 5.8 0 0 1 16 10a5.8 5.8 0 0 1 10 3.8C26 20.9 16 27 16 27Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 16h4l2-4 3.2 8 1.8-4H24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>ParkinsonCare <span class="brand-ai">AI</span></span>
+            </a>
+            <p>Educational screening &amp; monitoring concept</p>
+            <p class="footer-disclaimer">Not intended for diagnosis or treatment.</p>
+            <span class="copyright">&copy; 2026 ParkinsonCare AI</span>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,3 @@
+-r requirements.txt
+joblib-stubs>=1.4.2.1.20240513
+scipy-stubs>=1.14.1,<2.0

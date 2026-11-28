@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Personal summary | ParkinsonCare AI{% endblock %}
+{% block content %}
+<section class="page-shell report-shell">
+    <div class="page-heading no-print">
+        <div><p class="eyebrow">YOUR DEMO ACCOUNT</p><h1>Personal history summary</h1><p class="muted">A printable record of your self-reported entries and non-clinical model outputs.</p></div>
+        <button class="button" type="button" onclick="window.print()">Print / save as PDF</button>
+    </div>
+    <article class="panel report-document">
+        <div class="report-brand"><strong>ParkinsonCare AI</strong><span>Educational monitoring prototype</span></div>
+        <h2>Personal history summary</h2>
+        <p><strong>Account:</strong> {{ current_user["name"] }} · {{ current_user["email"] }}</p>
+        <p><strong>Generated:</strong> {{ generated_at }}</p>
+        <section class="report-metrics" aria-label="Report summary metrics">
+            <article class="report-metric">
+                <span>Total Check-ins</span>
+                <strong>{{ total_checkins }}</strong>
+            </article>
+            <article class="report-metric">
+                <span>Avg Score</span>
+                <strong>{% if average_score is not none %}{{ "%.1f"|format(average_score) }} <small>/ 5</small>{% else %}Not available{% endif %}</strong>
+            </article>
+            <article class="report-metric">
+                <span>Latest Screening</span>
+                <strong>{% if latest_screening %}Class {{ latest_screening["model_class"] }}{% else %}None{% endif %}</strong>
+                <small>{% if latest_screening %}{{ latest_screening["created_at"] }} UTC{% else %}No saved screening{% endif %}</small>
+            </article>
+        </section>
+        <div class="notice-card warning-card"><strong>Not a medical report</strong><p>This summary contains self-reported observations and optional educational model classes only. It is not a diagnosis, clinical assessment, or treatment recommendation.</p></div>
+        <h3>Symptom check-ins</h3>
+        {% if symptoms_history %}
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Tremor (0–5)</th><th>Speech (0–5)</th><th>Movement (0–5)</th><th>Note</th></tr></thead><tbody>
+        {% for entry in symptoms_history %}<tr><td>{{ entry["entry_date"] }}</td><td>{{ entry["tremor"] }}</td><td>{{ entry["speech"] }}</td><td>{{ entry["movement"] }}</td><td>{{ entry["notes"] or "—" }}</td></tr>{% endfor %}
+        </tbody></table></div>
+        {% else %}<p>No symptom check-ins have been recorded.</p>{% endif %}
+        <h3>Educational screening history</h3>
+        <p class="muted small">Model-reported probabilities are not medical-risk estimates. CSV uploads appear once per input row.</p>
+        {% if screenings_history %}
+        <div class="table-wrap"><table><thead><tr><th>Date (UTC)</th><th>CSV filename / input</th><th>Predicted model class</th><th>Model probability</th></tr></thead><tbody>
+        {% for screening in screenings_history %}<tr><td>{{ screening["created_at"] }}</td><td>{{ screening["source_filename"] or "Manual input" }}</td><td>{{ screening["model_class"] }}</td><td>{% if screening["confidence"] is not none %}{{ "%.1f%%"|format(screening["confidence"] * 100) }}{% else %}Not recorded{% endif %}</td></tr>{% endfor %}
+        </tbody></table></div>
+        {% else %}<p>No model screening results have been recorded.</p>{% endif %}
+        <p class="report-footnote">For a medical assessment, speak with a qualified healthcare professional. Do not use any content in this document to make health decisions.</p>
+    </article>
+</section>
+{% endblock %}

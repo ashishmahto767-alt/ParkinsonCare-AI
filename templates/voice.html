@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Voice notes | ParkinsonCare AI{% endblock %}
+{% block content %}
+<section class="page-shell narrow-shell">
+    <div class="page-heading"><div><p class="eyebrow">OPTIONAL, EXPERIMENTAL CHECK-IN</p><h1>Voice analysis</h1><p class="muted">Record or choose a short voice sample. It is uploaded only after you select Analyze Voice.</p></div></div>
+    <section class="panel voice-panel">
+        <div class="notice-card warning-card"><strong>Experimental educational analysis</strong><p>When you select Analyze Voice, the WAV is uploaded temporarily for signal processing and is not saved. Only the exploratory model class and probability are stored in screening history; extracted metrics are shown on this page. This is not a diagnosis or medical-risk estimate.</p></div>
+        <div class="voice-controls">
+            <button id="start-recording" class="button" type="button">Start recording</button>
+            <button id="stop-recording" class="button button-secondary" type="button" disabled>Stop recording</button>
+        </div>
+        <p id="recording-status" class="small muted" role="status" aria-live="polite">Microphone access is requested only after you select Start recording.</p>
+        <label for="audio-file">Or choose an audio file to convert to WAV</label>
+        <input id="audio-file" type="file" accept="audio/*">
+        <audio id="voice-player" controls hidden></audio>
+        <a id="download-recording" class="text-link" hidden>Download this local recording</a>
+        <form id="voice-analysis-form" method="post" action="{{ url_for('analyze_voice') }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button id="analyze-voice" class="button" type="button" disabled>Analyze Voice</button>
+        </form>
+        <p id="analysis-status" class="small muted" role="status" aria-live="polite">Choose or record a clear voice sample from 1 to 25 seconds. The browser converts it to mono PCM WAV before upload.</p>
+        <section id="voice-analysis-result" class="voice-analysis-result" aria-live="polite" hidden>
+            <h2>Extracted voice metrics</h2>
+            <dl class="voice-metrics">
+                <div><dt>Mean pitch (Fo)</dt><dd id="voice-pitch">—</dd></div>
+                <div><dt>Jitter estimate</dt><dd id="voice-jitter">—</dd></div>
+                <div><dt>Shimmer estimate</dt><dd id="voice-shimmer">—</dd></div>
+                <div><dt>Duration</dt><dd id="voice-duration">—</dd></div>
+            </dl>
+            <h2>Exploratory model output</h2>
+            <p><strong id="voice-prediction">—</strong></p>
+            <p id="voice-confidence" class="muted small"></p>
+            <p class="muted small">The separate model uses only mean pitch, jitter, and shimmer mapped to corresponding UCI columns; duration is not a model feature. Browser-audio extraction is approximate and has not been validated against the original UCI/Praat feature pipeline. This output is not clinically validated.</p>
+        </section>
+        <p class="muted small">Keep recordings private. If you have health concerns, discuss them with a qualified clinician; this feature is not a clinical assessment.</p>
+    </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/voice.js') }}" defer></script>{% endblock %}

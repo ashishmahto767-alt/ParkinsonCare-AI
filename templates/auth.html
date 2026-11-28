@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ "Create account" if mode == "register" else "Sign in" }} | ParkinsonCare AI{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-card">
+        <p class="eyebrow">EDUCATIONAL DEMO ACCOUNT</p>
+        <h1>{{ "Create your account" if mode == "register" else "Welcome back" }}</h1>
+        <p class="muted">Use fictional details only. This prototype is not designed for real patient records.</p>
+        <form method="post" class="form-stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            {% if mode == "register" %}
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required>
+            {% endif %}
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" minlength="10" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" required>
+            {% if mode == "register" %}<small>At least 10 characters.</small>{% endif %}
+            <button class="button form-submit" type="submit">{{ "Create account" if mode == "register" else "Sign in" }}</button>
+        </form>
+        <p class="auth-switch">
+            {% if mode == "register" %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>.
+            {% else %}New here? <a href="{{ url_for('register') }}">Create an account</a>.{% endif %}
+        </p>
+    </div>
+</section>
+{% endblock %}

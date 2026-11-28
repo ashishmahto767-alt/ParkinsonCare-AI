@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Educational Parkinson's symptom tracking and research model demonstration. Not a medical device or diagnosis.">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>{% block title %}ParkinsonCare AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="{{ url_for('static', filename='js/appearance.js') }}" defer></script>
+</head>
+<body class="app-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="nav-shell app-nav" aria-label="Main navigation">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">+</span>
+                <span>ParkinsonCare <span class="brand-ai">AI</span></span>
+            </a>
+            {% if current_user %}
+            <div class="nav-links app-nav-links">
+                <a href="{{ url_for('dashboard') }}">Overview</a>
+                <a href="{{ url_for('symptoms') }}">Check-ins</a>
+                <a href="{{ url_for('screening') }}">Screening demo</a>
+                <a href="{{ url_for('voice') }}">Voice notes</a>
+                <a href="{{ url_for('report') }}">Reports</a>
+            </div>
+            <details class="appearance-settings">
+                <summary>Appearance</summary>
+                <div class="appearance-menu">
+                    <label for="theme-choice">Color theme</label>
+                    <select id="theme-choice" name="theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="high-contrast">High contrast</option>
+                    </select>
+                    <label for="font-choice">Font</label>
+                    <select id="font-choice" name="font">
+                        <option value="system">System sans-serif</option>
+                        <option value="serif">Serif</option>
+                        <option value="monospace">Monospace</option>
+                    </select>
+                    <p id="appearance-status" class="appearance-status" role="status" aria-live="polite"></p>
+                </div>
+            </details>
+            <div class="nav-account">
+                <span>{{ current_user["name"] }}</span>
+                <form method="post" action="{{ url_for('logout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button class="link-button" type="submit">Sign out</button>
+                </form>
+            </div>
+            {% else %}
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}#features">Platform</a>
+                <a href="{{ url_for('home') }}#about">About</a>
+            </div>
+            <details class="appearance-settings">
+                <summary>Appearance</summary>
+                <div class="appearance-menu">
+                    <label for="theme-choice">Color theme</label>
+                    <select id="theme-choice" name="theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="high-contrast">High contrast</option>
+                    </select>
+                    <label for="font-choice">Font</label>
+                    <select id="font-choice" name="font">
+                        <option value="system">System sans-serif</option>
+                        <option value="serif">Serif</option>
+                        <option value="monospace">Monospace</option>
+                    </select>
+                    <p id="appearance-status" class="appearance-status" role="status" aria-live="polite"></p>
+                </div>
+            </details>
+            <a class="button button-small" href="{{ url_for('login') }}">Sign in</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main id="main" class="app-main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-stack" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                <p class="flash-message {{ 'flash-error' if category == 'error' else '' }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="app-footer">
+        <p>Educational prototype only. Not for diagnosis, treatment, or decisions about care.</p>
+        <p>Do not enter real patient identifiers or rely on this demo for medical decisions.</p>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

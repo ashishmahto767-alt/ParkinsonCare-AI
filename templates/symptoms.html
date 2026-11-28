@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Symptom check-ins | ParkinsonCare AI{% endblock %}
+{% block content %}
+<section class="page-shell">
+    <div class="page-heading">
+        <div><p class="eyebrow">DAILY REFLECTION</p><h1>Symptom check-ins</h1><p class="muted">Rate what you noticed today. These self-reported observations are not clinical measurements.</p></div>
+    </div>
+    <div class="content-grid content-grid-form">
+        <section class="panel">
+            <h2>Record an observation</h2>
+            <p class="muted small">0 = not noticed · 5 = strongly noticed. One entry per date; saving again updates that date.</p>
+            <form method="post" class="form-stack">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label for="entry_date">Date</label>
+                <input id="entry_date" name="entry_date" type="date" value="{{ today }}" max="{{ today }}" required>
+                <label for="tremor">Tremor noticed</label>
+                <select id="tremor" name="tremor" required>{% for score in range(6) %}<option value="{{ score }}">{{ score }}</option>{% endfor %}</select>
+                <label for="speech">Speech difficulty noticed</label>
+                <select id="speech" name="speech" required>{% for score in range(6) %}<option value="{{ score }}">{{ score }}</option>{% endfor %}</select>
+                <label for="movement">Movement difficulty noticed</label>
+                <select id="movement" name="movement" required>{% for score in range(6) %}<option value="{{ score }}">{{ score }}</option>{% endfor %}</select>
+                <label for="notes">Optional note</label>
+                <textarea id="notes" name="notes" maxlength="500" rows="4" placeholder="Keep notes general; do not enter identifying or urgent medical details."></textarea>
+                <button class="button form-submit" type="submit">Save check-in</button>
+            </form>
+        </section>
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR LOG</p><h2>Recent entries</h2></div></div>
+            {% if entries %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Tremor</th><th>Speech</th><th>Movement</th></tr></thead>
+                    <tbody>{% for entry in entries %}
+                    <tr><td>{{ entry["entry_date"] }}</td><td>{{ entry["tremor"] }}/5</td><td>{{ entry["speech"] }}/5</td><td>{{ entry["movement"] }}/5</td></tr>
+                    {% if entry["notes"] %}<tr class="note-row"><td colspan="4">{{ entry["notes"] }}</td></tr>{% endif %}
+                    {% endfor %}</tbody>
+                </table>
+            </div>
+            {% else %}<div class="empty-state"><p>Your saved check-ins will appear here.</p></div>{% endif %}
+        </section>
+    </div>
+</section>
+{% endblock %}
