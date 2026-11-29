@@ -5,4 +5,4 @@ __pycache__/
 .pytest_cache/
 instance/
 dataset/parkinsons.data
-model/parkinson_model.pkl
+
